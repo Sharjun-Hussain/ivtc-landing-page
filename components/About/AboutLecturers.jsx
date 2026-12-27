@@ -44,6 +44,7 @@ const AboutLecturers = ({ lecturers = [] }) => {
                       src={lecturer.image ? `https://api.ivtccampus.lk/${lecturer.image.replace(/\/+/g, '/')}` : "/staff/placeholder.png"}
                       alt={lecturer.name}
                       fill
+                      sizes="96px"
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   </div>

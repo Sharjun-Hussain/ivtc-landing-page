@@ -43,6 +43,7 @@ const AboutStaff = ({ staffs = [] }) => {
                       src={staff.profile_image ? `https://api.ivtccampus.lk/${staff.profile_image.replace(/\/+/g, '/')}` : "/staff/placeholder.png"}
                       alt={staff.name}
                       fill
+                      sizes="96px"
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   </div>

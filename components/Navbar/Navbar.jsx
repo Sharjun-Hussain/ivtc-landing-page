@@ -99,7 +99,7 @@ const Navbar = ({ categories = [] }) => {
             }`}
         >
           {/* Logo & Campus Brand */}
-          <Link href="/" className="flex items-center gap-3 z-[110]" onClick={closeMenu}>
+          <Link prefetch={false} href="/" className="flex items-center gap-3 z-[110]" onClick={closeMenu}>
             <div
               className={`relative flex items-center justify-center transition-all duration-500 ease-in-out rounded-full bg-white shadow-xl shrink-0 ${isScrolled && !isMenuOpen
                   ? "w-10 h-10 md:w-14 md:h-14"
@@ -107,7 +107,8 @@ const Navbar = ({ categories = [] }) => {
                 }`}
             >
               <Image
-                src="/ivtc_campus_logo.png"
+                src="/ivtc_campus_logo_256.png"
+                unoptimized
                 alt="IVTC Campus Logo"
                 fill
                 className="object-contain p-2 transition-all duration-500"
@@ -138,7 +139,7 @@ const Navbar = ({ categories = [] }) => {
                 onMouseLeave={() => setActiveMenu(null)}
                 className="relative py-2"
               >
-                <Link
+                <Link prefetch={false}
                   href={link.href}
                   className={`group relative text-[14px] font-medium transition-colors flex items-center gap-1.5 py-1 ${pathname === link.href ? "font-bold text-slate-900 dark:text-white" : ""
                     } ${isScrolled || pathname !== "/"
@@ -187,7 +188,7 @@ const Navbar = ({ categories = [] }) => {
                           ) : (
                             <div className="grid grid-cols-3 gap-4">
                               {academicsCategories.map((cat) => (
-                                <Link
+                                <Link prefetch={false}
                                   key={cat.id}
                                   href={`/courses?category=${cat.slug}`}
                                   onClick={closeMenu}
@@ -218,7 +219,7 @@ const Navbar = ({ categories = [] }) => {
                                 Spring Semester • March 2026
                               </p>
                             </div>
-                            <Link
+                            <Link prefetch={false}
                               href="/courses"
                               onClick={closeMenu}
                               className="h-10 px-8 bg-[#002147] hover:bg-[#003366] text-white text-sm font-bold rounded-2xl transition-all shadow-lg flex items-center justify-center"
@@ -231,7 +232,7 @@ const Navbar = ({ categories = [] }) => {
                         /* Static menus (Meerza Foundation) */
                         <div className="grid grid-cols-1 gap-2">
                           {STATIC_MENU[link.name]?.map((item, i) => (
-                            <Link
+                            <Link prefetch={false}
                               key={i}
                               href={item.href || "#"}
                               onClick={closeMenu}
@@ -260,7 +261,7 @@ const Navbar = ({ categories = [] }) => {
 
           {/* CTA Buttons */}
           <div className="flex items-center gap-3 z-[110]">
-            <Link
+            <Link prefetch={false}
               href="/al-ict"
               className={`hidden lg:flex px-6 py-3 text-sm font-bold rounded-3xl transition-all items-center justify-center border ${isScrolled || pathname !== "/"
                   ? "bg-white text-[#002147] border-slate-200 shadow-sm hover:bg-slate-50"
@@ -270,7 +271,7 @@ const Navbar = ({ categories = [] }) => {
               A/L ICT
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="https://lms.ivtccampus.lk"
               className="hidden lg:flex px-6 py-3 text-sm font-bold rounded-3xl transition-all items-center justify-center bg-[#002147] hover:bg-[#003366] text-white shadow-lg"
             >
@@ -320,7 +321,7 @@ const Navbar = ({ categories = [] }) => {
                     />
                   </button>
                 ) : (
-                  <Link
+                  <Link prefetch={false}
                     href={link.href}
                     onClick={closeMenu}
                     className={`block py-5 text-xl font-bold transition-colors group ${pathname === link.href
@@ -355,7 +356,7 @@ const Navbar = ({ categories = [] }) => {
                           ))
                         ) : (
                           academicsCategories.map((cat) => (
-                            <Link
+                            <Link prefetch={false}
                               key={cat.id}
                               href={`/courses?category=${cat.slug}`}
                               onClick={closeMenu}
@@ -378,7 +379,7 @@ const Navbar = ({ categories = [] }) => {
                             </Link>
                           ))
                         )}
-                        <Link
+                        <Link prefetch={false}
                           href="/courses"
                           onClick={closeMenu}
                           className="p-4 rounded-2xl bg-[#002147] flex items-center justify-between group active:scale-95 transition-all mt-1"
@@ -389,7 +390,7 @@ const Navbar = ({ categories = [] }) => {
                       </>
                     ) : (
                       getMenuItems(link.name).map((item, i) => (
-                        <Link
+                        <Link prefetch={false}
                           key={i}
                           href={item.href || "#"}
                           onClick={closeMenu}
@@ -418,14 +419,14 @@ const Navbar = ({ categories = [] }) => {
         </div>
 
         <div className="p-8 border-t border-slate-100 dark:border-white/5 bg-white/50 dark:bg-black/50 backdrop-blur-md grid grid-cols-2 gap-4">
-          <Link
+          <Link prefetch={false}
             href="/al-ict"
             className="h-14 bg-white text-[#002147] border border-slate-200 shadow-sm font-bold rounded-2xl flex items-center justify-center text-base transition-all active:scale-[0.98]"
             onClick={closeMenu}
           >
             A/L ICT
           </Link>
-          <Link
+          <Link prefetch={false}
             href="https://lms.ivtccampus.lk"
             className="h-14 bg-[#002147] dark:bg-blue-600 hover:bg-[#003366] text-white font-bold rounded-2xl shadow-xl flex items-center justify-center text-base transition-all active:scale-[0.98]"
             onClick={closeMenu}

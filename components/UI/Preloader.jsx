@@ -47,7 +47,8 @@ const Preloader = () => {
           {/* Logo with Smooth Breathing Effect */}
           <div className="relative z-10 animate-gentle-pulse">
             <Image
-              src="/ivtc_campus_logo.png"
+              src="/ivtc_campus_logo_256.png"
+              unoptimized
               alt="IVTC Campus Logo"
               width={120}
               height={120}

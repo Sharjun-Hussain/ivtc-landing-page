@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useTransition, useState } from "react";
+import { useCallback, useEffect, useRef, useTransition, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, Search, SlidersHorizontal, ArrowUpDown, Check, X } from "lucide-react";
 import ScrollReveal from "@/components/Animations/ScrollReveal";
@@ -37,9 +37,13 @@ const CourseFilters = ({ categories: rawCategories = [] }) => {
   const currentSort = searchParams.get("sort") || "popular";
   const currentSearch = searchParams.get("search") || "";
   const [, startTransition] = useTransition();
+  const searchTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(searchTimer.current), []);
 
   const handleFilterChange = useCallback(
     (key, value) => {
+      clearTimeout(searchTimer.current);
       const params = new URLSearchParams(searchParams.toString());
       if (value === "all" || value === "popular") {
         params.delete(key);
@@ -54,17 +58,21 @@ const CourseFilters = ({ categories: rawCategories = [] }) => {
   const handleSearch = useCallback(
     (e) => {
       const value = e.target.value;
-      startTransition(() => {
-        const params = new URLSearchParams(searchParams.toString());
-        if (value) {
-          params.set("search", value);
-        } else {
-          params.delete("search");
-        }
-        router.push(`/courses?${params.toString()}`, { scroll: false });
-      });
+      // Each push renders the page on the server, so wait until typing stops
+      clearTimeout(searchTimer.current);
+      searchTimer.current = setTimeout(() => {
+        startTransition(() => {
+          const params = new URLSearchParams(window.location.search);
+          if (value) {
+            params.set("search", value);
+          } else {
+            params.delete("search");
+          }
+          router.push(`/courses?${params.toString()}`, { scroll: false });
+        });
+      }, 400);
     },
-    [searchParams, router]
+    [router]
   );
 
   const currentCategoryObj = categories.find(

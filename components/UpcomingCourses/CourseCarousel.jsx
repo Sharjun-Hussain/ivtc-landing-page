@@ -146,8 +146,8 @@ const CarouselCard = ({ course }) => {
         </div>
 
         {/* Action Button with Top-to-Bottom Curtain Fill */}
-        <Link
-          href={`/courses/${course.categorySlug}/${course.slug}?id=${course.id}`}
+        <Link prefetch={false}
+          href={`/courses/${course.categorySlug}/${course.slug}`}
           className="relative w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden font-semibold text-xs flex items-center justify-center gap-2 shadow-2xs group/btn bg-slate-50 dark:bg-white/5 isolate"
         >
           {/* Top-to-Bottom Curtain Background Layer (z-0) */}

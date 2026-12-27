@@ -34,7 +34,7 @@ const BoardHero = () => {
         </p>
 
         {/* <div className="flex justify-center gap-4 mt-6">
-          <Link
+          <Link prefetch={false}
             href="/meerza-foundation"
             className="h-12 px-8 rounded-3xl bg-[#002147] dark:bg-[#003a6e] text-white font-semibold text-sm uppercase hover:scale-105 transition-transform flex items-center justify-center gap-2 outline-none"
           >

@@ -61,7 +61,7 @@ const AboutHero = ({ cmsData }) => {
         </p>
 
         <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 opacity-0 animate-about-reveal [animation-delay:800ms] sm:w-auto sm:flex-row motion-reduce:animate-none motion-reduce:opacity-100">
-          <Link
+          <Link prefetch={false}
             href="/courses"
             className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#002147] px-8 text-sm font-medium text-white shadow-lg shadow-[#002147]/20 transition-all hover:bg-[#003366] hover:shadow-xl active:scale-[0.98] sm:w-auto md:text-base"
           >
@@ -71,7 +71,7 @@ const AboutHero = ({ cmsData }) => {
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="#lecturers"
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/60 px-8 text-sm font-medium text-slate-700 backdrop-blur-sm transition-all hover:border-[#002147]/40 hover:bg-white active:scale-[0.98] sm:w-auto md:text-base dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
           >

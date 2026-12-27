@@ -44,9 +44,9 @@ export const config = {
     /*
      * Match all request paths except for:
      * - api routes
-     * - _next/static, _next/image
-     * - favicon, images, fonts
+     * - _next internals
+     * - files with an extension (images, video, fonts, favicon)
      */
-    '/((?!api|_next/static|_next/image|favicon.ico).*)',
+    '/((?!api/|_next/|.*\\..*).*)',
   ],
 };

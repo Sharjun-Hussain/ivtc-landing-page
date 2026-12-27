@@ -83,7 +83,7 @@ const FooterLinks = ({ cmsData }) => {
           <ul className="space-y-3.5">
             {col.links.map((link, j) => (
               <li key={j}>
-                <Link
+                <Link prefetch={false}
                   href={link.path}
                   className="group flex items-center text-slate-400 hover:text-white text-xs sm:text-sm font-normal transition-colors duration-200 w-fit"
                 >

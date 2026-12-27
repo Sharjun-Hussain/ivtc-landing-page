@@ -16,46 +16,26 @@ import { Button } from "@/components/ui/button";
 import ScrollReveal from "@/components/Animations/ScrollReveal";
 import CourseMediaGallery from "@/components/Courses/CourseMediaGallery";
 import SanitizedContent from "@/components/Courses/SanitizedContent";
+import { fetchPublic } from "@/lib/api";
 
-export const dynamic = "force-dynamic";
+// Serve a cached page. After an hour, the next visit refreshes it in the background
+export const revalidate = 3600;
 
-// API Data Fetching - Hybrid Slug/ID Implementation
-async function fetchCourse(identifier) {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!baseUrl) {
-      console.error("NEXT_PUBLIC_API_BASE_URL is not defined");
-      return null;
-    }
-
-    const endpoint = `${baseUrl.replace(/\/+$/, '')}/public/courses/${identifier}`;
-    
-    const res = await fetch(endpoint, {
-      cache: 'no-store'
-    });
-
-    if (!res.ok) {
-      console.error(`API returned ${res.status} for ${endpoint}`);
-      return null;
-    }
-
-    const result = await res.json();
-    return result?.status === "success" ? result.data : null;
-  } catch (error) {
-    console.error("Error fetching course details:", error);
-    return null;
-  }
+// Build no course pages up front; each one is cached on its first visit
+export function generateStaticParams() {
+  return [];
 }
 
-export default async function CourseDetailsPage({ params, searchParams }) {
+async function fetchCourse(slug) {
+  const result = await fetchPublic(`courses/${encodeURIComponent(decodeURIComponent(slug))}`);
+  return result?.status === "success" ? result.data : null;
+}
+
+export default async function CourseDetailsPage({ params }) {
   const resolvedParams = await params;
-  const resolvedSearchParams = await searchParams;
   const { category, slug } = resolvedParams;
-  const id = resolvedSearchParams.id;
   
-  // Prefer fetching by ID if available (more reliable as requested)
-  // Otherwise fallback to slug (SEO friendly)
-  const data = await fetchCourse(id || slug);
+  const data = await fetchCourse(slug);
 
   if (!data) {
     notFound();
@@ -102,15 +82,15 @@ export default async function CourseDetailsPage({ params, searchParams }) {
           <ScrollReveal>
             {/* --- 1. BREADCRUMBS --- */}
             <nav className="flex flex-wrap items-center gap-2 mb-8 text-xs font-medium text-slate-400">
-              <Link href="/" className="hover:text-blue-600 flex items-center gap-1 transition-colors shrink-0">
+              <Link prefetch={false} href="/" className="hover:text-blue-600 flex items-center gap-1 transition-colors shrink-0">
                 <Home size={14} /> Home
               </Link>
               <ChevronRight size={12} className="shrink-0" />
-              <Link href="/courses" className="hover:text-blue-600 transition-colors shrink-0">
+              <Link prefetch={false} href="/courses" className="hover:text-blue-600 transition-colors shrink-0">
                 Courses
               </Link>
               <ChevronRight size={12} className="shrink-0" />
-              <Link href={`/courses?category=${category}`} className="hover:text-blue-600 transition-colors shrink-0">
+              <Link prefetch={false} href={`/courses?category=${category}`} className="hover:text-blue-600 transition-colors shrink-0">
                 {course.categoryName}
               </Link>
               <ChevronRight size={12} className="shrink-0" />
@@ -230,7 +210,7 @@ export default async function CourseDetailsPage({ params, searchParams }) {
                      )}
 
                       <div className="space-y-4">
-                        <Link
+                        <Link prefetch={false}
                           href={`/?pathway=course&programId=${course.id}#registration`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -270,14 +250,12 @@ export default async function CourseDetailsPage({ params, searchParams }) {
 }
 
 // Dynamic Metadata
-export async function generateMetadata({ params, searchParams }) {
+export async function generateMetadata({ params }) {
   try {
     const resolvedParams = await params;
-    const resolvedSearchParams = await searchParams;
     const { slug } = resolvedParams;
-    const id = resolvedSearchParams.id;
     
-    const course = await fetchCourse(id || slug);
+    const course = await fetchCourse(slug);
 
     if (!course) {
       return { title: 'Course Not Found | IVTC Campus' };

@@ -51,7 +51,7 @@ const AboutPartners = ({ header, partners = [] }) => {
                   className="object-contain"
                   fill
                   loading="lazy"
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  unoptimized
                 />
               </div>
             </div>

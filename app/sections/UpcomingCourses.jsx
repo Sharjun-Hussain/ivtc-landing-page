@@ -1,3 +1,4 @@
+import { fetchPublic } from "@/lib/api";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -45,21 +46,7 @@ const UpcomingCourses = async ({ cmsData }) => {
   let courses = [];
 
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!baseUrl) {
-      console.warn("NEXT_PUBLIC_API_BASE_URL is missing in UpcomingCourses");
-      return null;
-    }
-
-    const res = await fetch(`${baseUrl}/public/courses`, {
-      next: { revalidate: 60 },
-    });
-
-    if (!res.ok) {
-      throw new Error(`API returned ${res.status}`);
-    }
-
-    const result = await res.json();
+    const result = await fetchPublic("courses");
     const fetchedCourses = result?.data?.data || [];
 
     // Map API data to Carousel format
@@ -80,6 +67,8 @@ const UpcomingCourses = async ({ cmsData }) => {
 
   } catch (error) {
     console.error("Error fetching upcoming courses:", error);
+    // Let the refresh fail so the last good page stays cached
+    throw error;
   }
 
   return (
@@ -97,7 +86,7 @@ const UpcomingCourses = async ({ cmsData }) => {
               {cmsData?.subtitle || "Reserve your spot for our most anticipated technical programs. Limited seats available for the 2026 academic year."}
             </p>
           </div>
-          <Link
+          <Link prefetch={false}
             href="/courses"
             className="hidden md:inline-flex items-center gap-2 shrink-0 px-6 py-3 bg-[#002147] hover:bg-[#003366] text-white text-xs font-semibold rounded-xl transition-all shadow-xs group"
           >
@@ -112,7 +101,7 @@ const UpcomingCourses = async ({ cmsData }) => {
 
             {/* Mobile View All Courses Button (cleanly positioned below the carousel) */}
             <div className="mt-8 flex md:hidden justify-center">
-              <Link
+              <Link prefetch={false}
                 href="/courses"
                 className="w-full py-3 bg-[#002147] text-white text-xs font-semibold rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 group"
               >

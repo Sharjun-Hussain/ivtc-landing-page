@@ -63,7 +63,7 @@ const PathwayCard = ({ item }) => {
   };
 
   return (
-    <Link
+    <Link prefetch={false}
       ref={cardRef}
       href={`/courses?category=${item.slug || "all"}`}
       onMouseEnter={handleMouseEnter}

@@ -19,29 +19,13 @@ import {
   ChevronDown,
 } from "lucide-react";
 import ContactForm from "../../components/Contact/ContactForm";
+import { fetchPublic } from "@/lib/api";
 
-export const revalidate = 60;
-
-async function getCMSData() {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!baseUrl) return null;
-    
-    const res = await fetch(`${baseUrl}/public/cms/contact`, {
-      next: { revalidate: 60 },
-    });
-    
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json.data;
-  } catch (error) {
-    console.error("Error fetching contact CMS data:", error);
-    return null;
-  }
-}
+// Serve a cached page. After an hour, the next visit refreshes it in the background
+export const revalidate = 3600;
 
 const ContactPage = async () => {
-  const cmsData = await getCMSData();
+  const cmsData = (await fetchPublic("cms/contact"))?.data;
   const hero = cmsData?.hero;
   const info = cmsData?.info;
   const form = cmsData?.form;

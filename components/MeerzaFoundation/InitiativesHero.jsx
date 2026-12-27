@@ -34,7 +34,7 @@ const InitiativesHero = () => {
           >
             Explore Initiatives
           </button>
-          <Link 
+          <Link prefetch={false} 
             href="/meerza-foundation/board-of-directors"
             className="h-12 px-8 rounded-3xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white font-semibold text-sm hover:bg-slate-50 dark:hover:bg-white/10 transition-colors flex items-center justify-center outline-none"
           >

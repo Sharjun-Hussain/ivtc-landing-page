@@ -12,9 +12,8 @@ const StudentRegistration = async ({ cmsData }) => {
   let pathways = [];
   try {
     if (apiUrl) {
-      console.log("Fetching pathways from server:", `${apiUrl}/public/pathways`);
       const res = await fetch(`${apiUrl}/public/pathways`, {
-        next: { revalidate: 60 }
+        next: { revalidate: 3600 }
       });
       if (res.ok) {
         const result = await res.json();
@@ -30,11 +29,10 @@ const StudentRegistration = async ({ cmsData }) => {
   let initialProgramsData = {};
   try {
     if (apiUrl && pathways.length > 0) {
-      console.log("Fetching programs data from server...");
       const fetchPromises = pathways.map(async (pathway) => {
         const slug = (pathway.slug || "").toLowerCase();
         if (slug.includes("course")) {
-          const res = await fetch(`${apiUrl}/public/courses`, { next: { revalidate: 60 } });
+          const res = await fetch(`${apiUrl}/public/courses`, { next: { revalidate: 3600 } });
           if (res.ok) {
             const result = await res.json();
             let coursesList = [];
@@ -51,7 +49,7 @@ const StudentRegistration = async ({ cmsData }) => {
             };
           }
         } else {
-          const res = await fetch(`${apiUrl}/public/registration/programs/${pathway.id}`, { next: { revalidate: 60 } });
+          const res = await fetch(`${apiUrl}/public/registration/programs/${pathway.id}`, { next: { revalidate: 3600 } });
           if (res.ok) {
             const result = await res.json();
             if (result.status === "success" && Array.isArray(result?.data?.programs)) {

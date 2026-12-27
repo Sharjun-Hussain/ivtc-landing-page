@@ -47,7 +47,7 @@ const HeroContent = ({ data }) => {
                         html={data?.description || "Master the digital landscape with Sri Lanka's leading campus for A/L ICT, Higher National Diplomas, and Global Degree Pathways. Your journey to technical excellence starts here."}
                     />
                     <div className="mt-8 md:mt-12 opacity-0 animate-hero-fade-up [animation-delay:800ms] flex justify-center">
-                        <Link
+                        <Link prefetch={false}
                             href={data?.cta_link || "/#registration"}
                             className="group relative h-12 px-12 bg-[#002147] text-white text-base md:text-lg font-medium rounded-3xl hover:bg-[#003366] transition-all shadow-lg flex items-center justify-center w-fit"
                         >

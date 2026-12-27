@@ -1,3 +1,4 @@
+import { fetchPublic } from "@/lib/api";
 import React from "react";
 import { BookOpen, GraduationCap, Zap, Globe, Award, Sparkles, Code2, Briefcase } from "lucide-react";
 import ShineBadge from "@/components/ui/ShineBadge";
@@ -58,24 +59,12 @@ const CoursePathways = async ({ cmsData }) => {
   let categories = [];
 
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!baseUrl) {
-      console.warn("NEXT_PUBLIC_API_BASE_URL is missing in CourseCategories");
-      return null;
-    }
-
-    const res = await fetch(`${baseUrl}/public/categories`, {
-      next: { revalidate: 60 },
-    });
-
-    if (!res.ok) {
-      throw new Error(`API returned ${res.status}`);
-    }
-
-    const data = await res.json();
+    const data = await fetchPublic("categories");
     categories = data?.data || [];
   } catch (error) {
     console.error("Error fetching categories:", error);
+    // Let the refresh fail so the last good page stays cached
+    throw error;
   }
 
   const pathways = categories?.map((cat, idx) => {

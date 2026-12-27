@@ -9,6 +9,7 @@ import AboutLecturers from "@/components/About/AboutLecturers";
 import AboutStaff from "@/components/About/AboutStaff";
 import CompanyStructure from "../Components/CompanyStructure";
 import ScrollReveal from "@/components/Animations/ScrollReveal";
+import { fetchPublic } from "@/lib/api";
 
 export const metadata = {
   title: "About Us | IVTC Campus Sri Lanka",
@@ -20,64 +21,18 @@ export const metadata = {
   },
 };
 
-async function getLecturers() {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!baseUrl) return [];
-
-    const res = await fetch(`${baseUrl}/public/lecturers`, {
-      cache: 'no-store',
-    });
-
-    if (!res.ok) return [];
-    const json = await res.json();
-    return json?.data?.data || [];
-  } catch (error) {
-    console.error("Error fetching lecturers:", error);
-    return [];
-  }
-}
-
-async function getStaffs() {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!baseUrl) return [];
-
-    const res = await fetch(`${baseUrl}/public/staffs`, {
-      cache: 'no-store',
-    });
-
-    if (!res.ok) return [];
-    const json = await res.json();
-    return json?.data?.data || [];
-  } catch (error) {
-    console.error("Error fetching staffs:", error);
-    return [];
-  }
-}
-
-async function getAboutCMSData() {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-    if (!baseUrl) return null;
-
-    const res = await fetch(`${baseUrl}/public/cms/about`, {
-      cache: 'no-store',
-    });
-
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.data || null;
-  } catch (error) {
-    console.error("Error fetching about CMS data:", error);
-    return null;
-  }
-}
+// Serve a cached page. After an hour, the next visit refreshes it in the background
+export const revalidate = 3600;
 
 const AboutPage = async () => {
-  const lecturers = await getLecturers();
-  const staffs = await getStaffs();
-  const cmsData = await getAboutCMSData();
+  const [lecturersRes, staffsRes, cmsRes] = await Promise.all([
+    fetchPublic("lecturers"),
+    fetchPublic("staffs"),
+    fetchPublic("cms/about"),
+  ]);
+  const lecturers = lecturersRes?.data?.data || [];
+  const staffs = staffsRes?.data?.data || [];
+  const cmsData = cmsRes?.data || null;
 
   return (
     <main className="min-h-screen bg-transparent text-slate-900 dark:text-slate-50 selection:bg-[#002147] selection:text-white font-sans overflow-x-clip">

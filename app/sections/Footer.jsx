@@ -49,10 +49,11 @@ const Footer = ({ cmsData }) => {
             <div className="flex items-center gap-3.5 mb-6">
               <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-white p-2.5 flex items-center justify-center shrink-0 shadow-md">
                 <Image
-                  src={brandData?.logo ? `https://api.ivtccampus.lk/${brandData.logo.replace(/\/+/g, '/')}` : "/ivtc_campus_logo.png"}
+                  src={brandData?.logo ? `https://api.ivtccampus.lk/${brandData.logo.replace(/\/+/g, '/')}` : "/ivtc_campus_logo_256.png"}
                   alt="IVTC Campus Logo"
                   width={56}
                   height={56}
+                  unoptimized
                   className="object-contain"
                   priority
                 />

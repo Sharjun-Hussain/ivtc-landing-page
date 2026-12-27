@@ -54,7 +54,7 @@ async function getFooterData() {
     if (!baseUrl) return null;
     
     const res = await fetch(`${baseUrl}/public/cms/footer`, {
-      next: { revalidate: 60 },
+      next: { revalidate: 3600 },
     });
     
     if (!res.ok) return null;
